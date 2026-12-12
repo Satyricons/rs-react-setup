@@ -18,3 +18,20 @@
 - Implemented pure `locationsReducer` (`src/reducers/locationsReducer.ts`).
 - Created Open-Meteo geocoding and forecast API client with `AbortSignal` support (`src/api/weatherApi.ts`).
 - Created `useLocalStorage` hook, `ErrorBoundary`, `SearchForm`, and weather formatting utilities.
+
+## Session 2 — Side Effects, Search Hook & Card Components (2026-12-12)
+
+### Architectural Decisions
+
+1. **Side Effects Extraction (`useCitySearch` & `SavedLocationItem`):**
+   - **Choice:** Extracted search fetching into a dedicated `useCitySearch` hook and per-card refresh into a `SavedLocationItem` wrapper component using `useEffect` + `AbortController`.
+   - **Justification:** Keeps `App` focused on layout and state coordination while ensuring every in-flight network request is cleanly aborted on unmount or subsequent searches (preventing race conditions).
+2. **Error Boundary Testing Trigger (`CrashTrigger`):**
+   - **Choice:** Created a dedicated component that throws an error during the render phase when toggled by a button.
+   - **Justification:** React's `ErrorBoundary` catches synchronous render/lifecycle errors rather than event handler errors, so toggling render state reliably demonstrates the fallback UI.
+
+### Implemented
+
+- Created `LocationCard` (`src/components/LocationCard.tsx`) to display weather metrics, loading/error states, and Save/Refresh/Remove actions.
+- Created `CrashTrigger` (`src/components/CrashTrigger.tsx`) to test `ErrorBoundary` fallback behavior.
+- Implemented `useCitySearch` (`src/hooks/useCitySearch.ts`) and `SavedLocationItem` (`src/components/SavedLocationItem.tsx`) with `AbortController` cleanup.
