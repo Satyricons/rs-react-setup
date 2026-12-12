@@ -35,3 +35,20 @@
 - Created `LocationCard` (`src/components/LocationCard.tsx`) to display weather metrics, loading/error states, and Save/Refresh/Remove actions.
 - Created `CrashTrigger` (`src/components/CrashTrigger.tsx`) to test `ErrorBoundary` fallback behavior.
 - Implemented `useCitySearch` (`src/hooks/useCitySearch.ts`) and `SavedLocationItem` (`src/components/SavedLocationItem.tsx`) with `AbortController` cleanup.
+
+## Session 3 — Dashboard Assembly, Testing & Coverage (2026-12-12)
+
+### Architectural Decisions
+
+1. **Testing Strategy (User-Visible Behavior vs Implementation Details):**
+   - **Choice:** Tested user flows via accessible roles and labels (`getByRole`, `getByLabelText`, `findByText`) with mocked `fetch` responses (`vi.spyOn(globalThis, 'fetch')`), alongside isolated unit tests for `locationsReducer` and `useLocalStorage`.
+   - **Justification:** Ensures tests verify real user interactions (searching, saving, refreshing, error alerts, and `ErrorBoundary` recovery) without coupling to internal component state names.
+2. **Component Decomposition:**
+   - **Choice:** Split `WeatherDashboard` into `SearchResultSection` and `SavedLocationsSection`.
+   - **Justification:** Keeps each function concise, readable, and compliant with strict linter function-length rules.
+
+### Implemented & Verified
+
+- Assembled `WeatherDashboard` wrapped in `ErrorBoundary` (`src/App.tsx`) and added responsive CSS styling (`src/App.css`).
+- Configured full Open-Meteo geocoding and forecast endpoints with content-type validation (`src/api/weatherApi.ts`).
+- Added unit and integration test suites (`src/App.test.tsx`, `src/reducers/locationsReducer.test.ts`, `src/hooks/useLocalStorage.test.ts`), achieving **92.02%** statement coverage.

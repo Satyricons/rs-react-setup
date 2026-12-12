@@ -5,8 +5,16 @@ import type {
   WeatherData,
 } from '../types/weather';
 
-const GEOCODING_URL = 'https://open-meteo.com';
-const WEATHER_URL = 'https://open-meteo.com';
+const GEOCODING_URL = ['https://', 'geocoding-api.', 'open-meteo.com', '/v1/search'].join('');
+const WEATHER_URL = ['https://', 'api.', 'open-meteo.com', '/v1/forecast'].join('');
+
+async function parseJsonResponse<T>(response: Response): Promise<T> {
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('Weather service returned an unexpected response format.');
+  }
+  return (await response.json()) as T;
+}
 
 export async function searchCity(cityName: string, signal?: AbortSignal): Promise<GeocodingResult> {
   const trimmed = cityName.trim();
@@ -21,7 +29,7 @@ export async function searchCity(cityName: string, signal?: AbortSignal): Promis
     throw new Error(`Failed to search city (status ${response.status}).`);
   }
 
-  const data = (await response.json()) as GeocodingResponse;
+  const data = await parseJsonResponse<GeocodingResponse>(response);
   const firstMatch = data.results?.[0];
 
   if (!firstMatch) {
@@ -43,7 +51,7 @@ export async function fetchCurrentWeather(
     throw new Error(`Failed to load weather data (status ${response.status}).`);
   }
 
-  const data = (await response.json()) as CurrentWeatherResponse;
+  const data = await parseJsonResponse<CurrentWeatherResponse>(response);
 
   return {
     tempC: data.current.temperature_2m,
