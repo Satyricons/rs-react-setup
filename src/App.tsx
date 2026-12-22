@@ -9,12 +9,16 @@ import { Products } from './components/Products.tsx';
  * record each decision in CHANGELOG.md.
  */
 import './App.css';
+import { Provider } from 'react-redux';
+import { store } from './components/Store.ts';
 
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop</h1>
-      <Products />
-    </main>
+    <Provider store={store}>
+      <main>
+        <h1>Mini-shop</h1>
+        <Products />
+      </main>
+    </Provider>
   );
 }
