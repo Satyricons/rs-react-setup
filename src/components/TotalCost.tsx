@@ -3,7 +3,7 @@ import type { RootState } from './Store';
 
 export function TotalCost() {
   const items = useSelector((state: RootState) => state.cart.items);
-  return (
+  return items.length > 0 ? (
     <div className="containerCost">
       <p className="containerCost_price">
         Стоимость:{' '}
@@ -13,5 +13,5 @@ export function TotalCost() {
         Товаров: {items.reduce((acc, element) => acc + element.count, 0)}
       </p>
     </div>
-  );
+  ) : null;
 }

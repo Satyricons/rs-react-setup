@@ -25,16 +25,8 @@ export const cartSlice = createSlice({
         state.items = state.items.filter((element) => element.product.id !== action.payload);
       }
     },
-
     deleteAllProduct: (state, action: PayloadAction<number>) => {
       state.items = state.items.filter((element) => element.product.id !== action.payload);
     },
-
-    // getAllPrice:(state):number => {
-    //   console.log(
-    //     state.items.reduce((acc, element) => acc + element.product.price, 0)
-    //   )
-    //   return 22
-    // }
   },
 });

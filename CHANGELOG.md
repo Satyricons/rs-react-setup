@@ -30,3 +30,11 @@
 
 - Added total cost (`.toFixed(2)`) and total item quantity calculation in `Cart.tsx` using `.reduce()`.
 - Updated `App.css` with a responsive sticky header, scrollable cart item list, and CSS custom properties (`:root` and `[data-theme='dark']`) prepared for light/dark theme switching.
+
+## Session 5 — Cart Component Decomposition & Layout Alignment
+
+### Changes
+
+- Split cart UI into modular components (`Cart.tsx`, `CartItems.tsx`, and `TotalCost.tsx`) to keep functions concise and isolate Redux subscriptions.
+- Replaced empty-state placeholder `<p></p>` with clean conditional rendering (`null` / empty cart message) and updated length checks to `.length > 0` to satisfy Oxlint rules.
+- Styled `.cartItemTitle` (single-line ellipsis truncation) and `.cartControls` (`flex-shrink: 0`, `white-space: nowrap`) in `App.css` so quantity controls stay aligned on one line.

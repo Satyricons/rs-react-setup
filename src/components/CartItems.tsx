@@ -5,38 +5,41 @@ export function CartItems() {
   const dispatch = useDispatch();
   const items = useSelector((state: RootState) => state.cart.items);
 
-  return (
-    <>
+  return items.length === 0 ? (
+    <p>В корзине нет товаров</p>
+  ) : (
+    <ul>
       {items.map((element) => {
         return (
           <li key={element.product.id}>
-            {element.product.title} x
-            <button
-              onClick={() => {
-                dispatch(deleteProduct(element.product.id));
-              }}
-            >
-              -
-            </button>
-            {element.count} шт.
-            <button
-              onClick={() => {
-                dispatch(addProduct(element.product));
-              }}
-            >
-              +
-            </button>
-            <button
-              value={element.product.id}
-              onClick={() => {
-                dispatch(deleteAllProduct(element.product.id));
-              }}
-            >
-              ❌️
-            </button>
+            <span className="cartItemTitle">{element.product.title}</span>
+            <div className="cartControls">
+              <button
+                onClick={() => {
+                  dispatch(deleteProduct(element.product.id));
+                }}
+              >
+                -
+              </button>
+              <span>{element.count} шт.</span>
+              <button
+                onClick={() => {
+                  dispatch(addProduct(element.product));
+                }}
+              >
+                +
+              </button>
+              <button
+                onClick={() => {
+                  dispatch(deleteAllProduct(element.product.id));
+                }}
+              >
+                ❌️
+              </button>
+            </div>
           </li>
         );
       })}
-    </>
+    </ul>
   );
 }
