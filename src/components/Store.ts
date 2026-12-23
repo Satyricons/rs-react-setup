@@ -10,7 +10,7 @@ export const store = configureStore({
 });
 
 export const { setCategory } = productsSlice.actions;
-export const { addProduct } = cartSlice.actions;
+export const { addProduct, deleteProduct, deleteAllProduct } = cartSlice.actions;
 
 // Типы для всего приложения
 export type RootState = ReturnType<typeof store.getState>;

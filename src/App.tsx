@@ -11,12 +11,16 @@ import { Products } from './components/Products.tsx';
 import './App.css';
 import { Provider } from 'react-redux';
 import { store } from './components/Store.ts';
+import { Cart } from './components/Cart.tsx';
 
 export function App() {
   return (
     <Provider store={store}>
       <main>
-        <h1>Mini-shop</h1>
+        <header>
+          <h1>Mini-shop</h1>
+          <Cart />
+        </header>
         <Products />
       </main>
     </Provider>

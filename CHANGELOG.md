@@ -14,3 +14,19 @@
 - Configured Redux Toolkit store (`products` and `cart` slices) and exported typed `RootState`, `AppDispatch`, and `addProduct` action.
 - Implemented `addProduct` reducer in `cartSlice` to add products and increment `count` without duplicates.
 - Connected `Products` component to dispatch `addProduct` on button click.
+
+# Session 3 — Cart Quantity Controls & Product List Fixes
+
+### Changes
+
+- Added `deleteProduct` (decrement count or remove item when count reaches 1) and `deleteAllProduct` (remove item completely) reducers in `cartSlice.ts`.
+- Exported `deleteProduct` and `deleteAllProduct` actions from `Store.ts`.
+- Built `Cart` component with increment (`+`), decrement (`-`), and remove (`❌`) controls.
+- Fixed list key warning in `Products.tsx` by removing the redundant fragment wrapper inside `.map()`.
+
+## Session 4 — Cart Summary Totals & Responsive Layout
+
+### Changes
+
+- Added total cost (`.toFixed(2)`) and total item quantity calculation in `Cart.tsx` using `.reduce()`.
+- Updated `App.css` with a responsive sticky header, scrollable cart item list, and CSS custom properties (`:root` and `[data-theme='dark']`) prepared for light/dark theme switching.
