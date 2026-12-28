@@ -12,17 +12,22 @@ import './App.css';
 import { Provider } from 'react-redux';
 import { store } from './components/Store.ts';
 import { Cart } from './components/Cart.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
+import { ThemeToggle } from './components/ThemeToggle.tsx';
 
 export function App() {
   return (
     <Provider store={store}>
-      <main>
-        <header>
-          <h1>Mini-shop</h1>
-          <Cart />
-        </header>
-        <Products />
-      </main>
+      <ThemeProvider>
+        <main>
+          <header>
+            <h1>Mini-shop</h1>
+            <Cart />
+            <ThemeToggle />
+          </header>
+          <Products />
+        </main>
+      </ThemeProvider>
     </Provider>
   );
 }

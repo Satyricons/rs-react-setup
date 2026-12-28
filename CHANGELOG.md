@@ -38,3 +38,18 @@
 - Split cart UI into modular components (`Cart.tsx`, `CartItems.tsx`, and `TotalCost.tsx`) to keep functions concise and isolate Redux subscriptions.
 - Replaced empty-state placeholder `<p></p>` with clean conditional rendering (`null` / empty cart message) and updated length checks to `.length > 0` to satisfy Oxlint rules.
 - Styled `.cartItemTitle` (single-line ellipsis truncation) and `.cartControls` (`flex-shrink: 0`, `white-space: nowrap`) in `App.css` so quantity controls stay aligned on one line.
+
+## Session 6 — Light/Dark Theme via React Context API
+
+### Decisions & Changes
+
+- **Theme State in React Context:** Implemented `ThemeContext`, `ThemeProvider`, and `useTheme` custom hook in `src/context/ThemeContext.tsx`.
+- **DOM Synchronization:** Updated `document.documentElement.dataset.theme` inside `useEffect` (satisfying Oxlint's `prefer-dom-node-dataset` rule and the task's DOM manipulation rules).
+- **UI Control:** Created `ThemeToggle` button in the header and wrapped the app in `ThemeProvider` in `App.tsx`.
+
+## Session 7 — Root-Level ThemeProvider & Context vs Store Rationale
+
+### Changes
+
+- Moved `ThemeProvider` to wrap the entire application root in `App.tsx` (alongside Redux `Provider`) so all components can access the theme context.
+- Structured semantic `<header>` and `<main>` layout at the top level.
