@@ -1,3 +1,5 @@
+import { Products } from './components/Products.tsx';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +8,26 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import './App.css';
+import { Provider } from 'react-redux';
+import { store } from './components/Store.ts';
+import { Cart } from './components/Cart.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
+import { ThemeToggle } from './components/ThemeToggle.tsx';
+
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <Provider store={store}>
+      <ThemeProvider>
+        <main>
+          <header>
+            <h1>Mini-shop</h1>
+            <Cart />
+            <ThemeToggle />
+          </header>
+          <Products />
+        </main>
+      </ThemeProvider>
+    </Provider>
   );
 }
