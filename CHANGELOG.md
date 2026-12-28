@@ -53,3 +53,10 @@
 
 - Moved `ThemeProvider` to wrap the entire application root in `App.tsx` (alongside Redux `Provider`) so all components can access the theme context.
 - Structured semantic `<header>` and `<main>` layout at the top level.
+
+## Session 8 — Cart Persistence via localStorage
+
+### Changes
+
+- Added `loadCartItems` helper with safe `JSON.parse` validation and hydrated initial cart state via `preloadedState` in `Store.ts`.
+- Subscribed to store updates (`store.subscribe`) to persist `cart.items` to `localStorage` across page reloads.

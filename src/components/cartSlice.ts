@@ -1,7 +1,7 @@
-import type { Product } from '../type/shop';
+import type { CartItem, Product } from '../type/shop';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-const initialState: { items: { product: Product; count: number }[] } = {
+const initialState: { items: CartItem[] } = {
   items: [],
 };
 

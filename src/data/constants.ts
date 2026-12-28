@@ -1,5 +1,7 @@
 import type { Product } from '../type/shop';
 
+export const CART_STORAGE_KEY = 'mini-shop-cart';
+
 export const CATEGORIES = ['all', "men's clothing", "women's clothing", 'jewelery', 'electronics'];
 
 export const PRODUCTS: Product[] = [
