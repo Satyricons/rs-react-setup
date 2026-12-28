@@ -60,3 +60,19 @@
 
 - Added `loadCartItems` helper with safe `JSON.parse` validation and hydrated initial cart state via `preloadedState` in `Store.ts`.
 - Subscribed to store updates (`store.subscribe`) to persist `cart.items` to `localStorage` across page reloads.
+
+## Session 9 — Unit & E2E Testing and Architecture Rationale
+
+### Changes
+
+- **Unit & Integration Tests (Vitest + RTL):**
+  - Added `src/components/cartSlice.test.ts` covering initial state, `addProduct` (new item & count increment), `deleteProduct` (count decrement & removal at 1), and `deleteAllProduct`.
+  - Updated `src/App.test.tsx` to test cart interactions (`+`, `-`, remove, totals), category filtering, and light/dark theme switching via `ThemeContext`.
+  - Achieved **94.36% statements** and **93.65% lines** test coverage (exceeding the 80% threshold).
+- **End-to-End Tests (Playwright):**
+  - Verified key user journeys against the production preview build (`pnpm e2e`): adding items to cart, updating quantities, cart persistence across reloads (`localStorage`), and theme toggling.
+
+### Rationale: Context API vs. Redux Store
+
+- **Theme in React Context (`ThemeContext`):** Theme (`light` / `dark`) changes infrequently and affects the entire UI globally via CSS custom properties (`document.documentElement.dataset.theme` updated inside `useEffect`). Context provides a lightweight way to share this setting without extra boilerplate.
+- **Cart & Products in Redux Store (`cartSlice`, `productsSlice`):** Cart state updates frequently as users add items and adjust quantities. `React Context` lacks selective subscriptions—every consumer re-renders whenever the context value changes. Using Redux Toolkit allows components (`Products`, `CartItems`, `TotalCost`) to subscribe only to the exact state slices they need, preventing unnecessary re-renders across unrelated parts of the app.
